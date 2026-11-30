@@ -1,0 +1,60 @@
+{
+  "name": "tiktok-playlist-downloader",
+  "productName": "TikTok Playlist Downloader",
+  "version": "1.0.0",
+  "description": "Télécharge les vidéos des playlists TikTok",
+  "author": "TikTok Playlist Downloader",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "45.2.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "local.tiktok-playlist-downloader",
+    "productName": "TikTok Playlist Downloader",
+    "copyright": "Usage personnel",
+    "directories": {
+      "output": "../dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../build/engine-dist/tiktok_dl",
+        "to": "engine"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TikTok Playlist Downloader",
+      "artifactName": "TikTok-Playlist-Downloader-Setup-${version}.exe",
+      "language": "1036"
+    },
+    "portable": {
+      "artifactName": "TikTok-Playlist-Downloader-Portable-${version}.exe"
+    }
+  }
+}

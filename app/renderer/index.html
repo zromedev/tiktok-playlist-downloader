@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'">
+  <title>TikTok Playlist Downloader</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 6.5h8.5M4 10.5h8.5M4 14.5h5M16.5 6v8.5M13.5 11.5l3 3 3-3M4 18.5h12.5" /></svg>
+      </span>
+      <div>
+        <h1>Playlist Downloader</h1>
+        <p class="subtitle">Playlists, collections, profils et vidéos TikTok</p>
+      </div>
+    </div>
+    <div class="env">
+      <span id="envStatus" class="pill pill-muted">Vérification…</span>
+      <button id="btnUpdate" class="btn btn-ghost btn-sm" title="Mettre à jour yt-dlp (utile si TikTok bloque)">Mettre à jour</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card input-card">
+      <label for="urls" class="label">Liens TikTok <span class="hint">un par ligne</span></label>
+      <textarea id="urls" rows="3" spellcheck="false"
+        placeholder="https://www.tiktok.com/@createur/playlist/nom-7509464647364283178"></textarea>
+
+      <div class="options">
+        <div class="field grow">
+          <span class="label">Dossier de destination</span>
+          <div class="folder">
+            <span id="outputPath" class="path" title=""></span>
+            <button id="btnChoose" class="btn btn-ghost btn-sm">Changer</button>
+            <button id="btnOpenOut" class="btn btn-ghost btn-sm">Ouvrir</button>
+          </div>
+        </div>
+        <label class="field small">
+          <span class="label">Limite</span>
+          <input id="limit" type="number" min="0" placeholder="Toutes">
+        </label>
+        <div class="field">
+          <span class="label">Compte TikTok</span>
+          <div class="account">
+            <span id="accountStatus" class="account-status">Non connecté</span>
+            <button id="btnLogin" class="btn btn-ghost btn-sm">Se connecter</button>
+          </div>
+        </div>
+        <label class="check">
+          <input id="noArchive" type="checkbox">
+          <span>Retélécharger les vidéos déjà récupérées</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <span id="message" class="message"></span>
+        <button id="btnPreview" class="btn btn-secondary">Aperçu</button>
+        <button id="btnDownload" class="btn btn-primary">Télécharger</button>
+        <button id="btnCancel" class="btn btn-danger" hidden>Arrêter</button>
+      </div>
+    </section>
+
+    <section id="summary" class="card summary" hidden>
+      <div class="summary-row">
+        <div>
+          <strong id="sumTitle">—</strong>
+          <span id="sumDetail" class="muted"></span>
+        </div>
+        <span id="sumPercent" class="percent">0 %</span>
+      </div>
+      <div class="bar"><div id="sumBar" class="bar-fill"></div></div>
+    </section>
+
+    <section id="playlists"></section>
+
+    <section id="empty" class="empty">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
+      <p>Collez le lien d'une playlist puis cliquez sur <b>Aperçu</b> pour voir ses vidéos,<br>ou directement sur <b>Télécharger</b>.</p>
+      <p class="muted">Sur TikTok : profil du créateur → playlist → Partager → Copier le lien</p>
+    </section>
+
+    <details id="logBox" class="card log">
+      <summary>Journal <span id="logCount" class="muted"></span></summary>
+      <pre id="log"></pre>
+    </details>
+  </main>
+
+  <template id="tplPlaylist">
+    <section class="card playlist">
+      <header class="pl-head">
+        <h2 class="pl-title"></h2>
+        <span class="pl-count muted"></span>
+      </header>
+      <ol class="videos"></ol>
+    </section>
+  </template>
+
+  <template id="tplVideo">
+    <li class="video" data-state="pending">
+      <span class="idx"></span>
+      <div class="thumb"><img alt="" loading="lazy"></div>
+      <div class="info">
+        <p class="title"></p>
+        <div class="meta">
+          <span class="status"></span>
+          <span class="detail muted"></span>
+        </div>
+        <div class="bar thin"><div class="bar-fill"></div></div>
+      </div>
+      <div class="row-actions">
+        <button class="icon act-play" title="Lire la vidéo" hidden>
+          <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
+        <button class="icon act-folder" title="Afficher dans le dossier" hidden>
+          <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </button>
+        <button class="icon act-web" title="Ouvrir sur TikTok">
+          <svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>
+        </button>
+      </div>
+    </li>
+  </template>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

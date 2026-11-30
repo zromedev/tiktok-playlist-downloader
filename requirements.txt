@@ -1,0 +1,3 @@
+yt-dlp>=2026.11.23
+# lets yt-dlp look like a real browser: TikTok blocks fewer requests
+curl_cffi
