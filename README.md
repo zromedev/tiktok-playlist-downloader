@@ -107,8 +107,10 @@ ou directement avec Python :
   (`TikTokPlaylistIE`) qui lit l'API `mix/item_list` de TikTok. Si TikTok change cette API, c'est cette classe à corriger.
 - Les **short dramas** (`/shortdrama/episode/<série>/<épisode>`) sont gérés par `TikTokShortDramaIE`
   (API `drama/detail` et `drama/episode/item_list`). La liste des épisodes fonctionne sans compte ; TikTok ne fournit
-  les vidéos qu'aux comptes connectés, et seulement les épisodes que le compte a le droit de regarder.
-  Le téléchargement d'épisodes avec un compte connecté n'a pas encore été vérifié.
+  les vidéos qu'aux comptes connectés, et seulement les épisodes que le compte a le droit de regarder
+  (ce sont alors des MP4 ordinaires, sans DRM).
+- Format choisi : MP4 **H.264** quand il existe (lisible partout). Certaines vidéos existent aussi en H.265, que
+  Windows ne lit pas sans l'extension « HEVC » ; il n'est pris que s'il n'y a pas de H.264.
 
 Téléchargez uniquement des vidéos que vous avez le droit de conserver (usage personnel, vos propres contenus, ou
 avec l'accord des créateurs) et respectez les conditions d'utilisation de TikTok.

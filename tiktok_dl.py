@@ -143,7 +143,9 @@ def build_ydl(args, logger=None) -> yt_dlp.YoutubeDL:
             'default': str(out_dir / '%(playlist_title|Videos)s' /
                            '%(playlist_index|0)03d - %(title).70B [%(id)s].%(ext)s'),
         },
-        'format': 'best[ext=mp4]/best',     # TikTok formats are already video+audio, no ffmpeg needed
+        # TikTok formats are already video+audio (no ffmpeg needed). Prefer H.264: some videos (short dramas)
+        # also come in H.265, which Windows cannot play without the paid HEVC extension.
+        'format': 'best[vcodec^=h264][ext=mp4]/best[ext=mp4]/best',
         'windowsfilenames': True,
         'ignoreerrors': True,               # one deleted/private video must not stop the whole playlist
         'retries': 5,
